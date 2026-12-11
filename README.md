@@ -2,7 +2,7 @@
 
 YouTube IFrame Player API を使った、振り練習用の Web プレーヤーです。動画をダウンロードせず、URL を入力して再生します。
 
-[アプリを開く](https://yt-danceplayer.vercel.app)
+[アプリを開く](https://quirune.github.io/yt-danceplayer/)
 
 ## できること
 
@@ -31,3 +31,7 @@ npm run dev
 ```bash
 npm run build
 ```
+
+## GitHub Pages
+
+Settings → Pages → Source で GitHub Actions を選択すると、main への更新時に自動ビルド・公開されます。YouTube動画の再生にはインターネット接続が必要です。旧サイトのlocalStorageに保存された設定は新しいドメインには引き継がれません。
