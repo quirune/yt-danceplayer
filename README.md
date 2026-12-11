@@ -8,6 +8,10 @@
 
 D-Player brings mirroring, magnification and playback controls together in a web player designed for practicing choreography. Videos are played using YouTube embeds rather than downloaded.
 
+## Motivation
+
+I wanted a simpler way to practice dance choreography without having to screen-record YouTube videos just to mirror them or adjust how they are displayed. D-Player brings these practice controls directly into a browser-based player.
+
 ## Features
 
 - Load a YouTube URL or video ID.
@@ -50,6 +54,10 @@ Internet access is required for video playback. Embedding availability, playback
 **YouTube動画を使った振り付け練習に特化したWebプレーヤー。**
 
 [アプリを開く](https://quirune.github.io/yt-danceplayer/)
+
+### 開発のきっかけ
+
+ダンスの振り練習で、動画を反転したり見やすく調整したりするために画面録画をする手間をなくしたいと考え、YouTube動画をそのまま使えるD-Playerを制作しました。
 
 ### 特徴・使い方
 
