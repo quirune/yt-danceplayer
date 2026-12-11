@@ -1,0 +1,55 @@
+name: Refresh vulnerable dependencies
+on:
+  push:
+    branches: [security/dependency-refresh]
+    paths: ['.github/workflows/security-refresh.yml']
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Update compatible dependencies
+        run: |
+          npm audit fix --package-lock-only --ignore-scripts || test -f package-lock.json
+          npm ci
+          npm audit --audit-level=high
+          npm run build
+          test -s dist/index.html
+          test -s dist/manifest.webmanifest
+          test -s dist/icons/icon-192.png
+          test -s dist/icons/icon-512.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refreshed-dependencies
+          path: |
+            package.json
+            package-lock.json
+  commit:
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: security/dependency-refresh
+      - uses: actions/download-artifact@v4
+        with:
+          name: refreshed-dependencies
+          path: refreshed
+      - run: |
+          cp refreshed/package.json refreshed/package-lock.json .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply compatible dependency security fixes"
+            git push origin HEAD:security/dependency-refresh
+          fi
