@@ -1,37 +1,72 @@
-# YouTube Dance Practice Player
+# D-Player
 
-YouTube IFrame Player API を使った、振り練習用の Web プレーヤーです。動画をダウンロードせず、URL を入力して再生します。
+**A YouTube-based video player for dance and choreography practice.**
 
-[アプリを開く](https://quirune.github.io/yt-danceplayer/)
+[Open app](https://quirune.github.io/yt-danceplayer/) · [日本語](#日本語)
 
-## できること
+## Overview
 
-- YouTubeのURLまたは動画IDを入力して埋め込み再生
-- 左右反転、拡大、表示位置の調整
-- 再生速度の変更とシーク
-- URLや表示設定のlocalStorage保存
+D-Player brings mirroring, magnification and playback controls together in a web player designed for practicing choreography. Videos are played using YouTube embeds rather than downloaded.
 
-## 開発のねらいと構成
+## Features
 
-振り付けを確認するときの「反転して見たい」「細かい動きを拡大したい」という操作をまとめたReact・TypeScript・Vite製のツールです。YouTube IFrame Playerとの通信と、タッチ・マウス操作の状態管理を実装しています。
+- Load a YouTube URL or video ID.
+- Horizontally mirror the video.
+- Zoom up to 5× and pan to focus on specific movements.
+- Playback speed options from 0.25× to 2×, subject to YouTube support.
+- Seek bar and short forward/backward jumps.
+- Touch and mouse controls; tap or click to toggle the interface.
+- Local persistence of video and display preferences.
+- Home-screen installation metadata for supported browsers.
 
-再生可否・速度・画質などはYouTubeと対象動画の制約に依存します。動画のダウンロード機能はありません。動画の権利は各権利者に帰属します。
+## Usage
 
-## ローカル起動
+Open the app, enter a YouTube URL or video ID, and load the video. Use the mirror, speed and seek controls to practice; pinch to zoom on touch devices and drag to pan when zoomed in.
+
+## Implementation
+
+React, TypeScript, Vite, CSS and Lucide icons. The embedded player communicates through messages, with playback information used to synchronize the custom controls. Gesture state and display transformations are managed separately from playback state.
+
+## Development
 
 ```bash
-npm install
+git clone https://github.com/quirune/yt-danceplayer.git
+cd yt-danceplayer
+npm ci
 npm run dev
-```
-
-ブラウザで `http://localhost:3001/` を開きます。
-
-## ビルド確認
-
-```bash
 npm run build
 ```
 
-## GitHub Pages
+The development server uses port 3001. GitHub Actions builds and deploys the static app to GitHub Pages with an npm security audit.
 
-Settings → Pages → Source で GitHub Actions を選択すると、main への更新時に自動ビルド・公開されます。YouTube動画の再生にはインターネット接続が必要です。旧サイトのlocalStorageに保存された設定は新しいドメインには引き継がれません。
+## Limitations
+
+Internet access is required for video playback. Embedding availability, playback speed, captions and quality depend on YouTube and the selected video. The app does not download videos. Settings are stored per browser origin and do not automatically migrate from the previous Vercel site.
+
+---
+
+## 日本語
+
+**YouTube動画を使った振り付け練習に特化したWebプレーヤー。**
+
+[アプリを開く](https://quirune.github.io/yt-danceplayer/)
+
+### 特徴・使い方
+
+- YouTubeのURLまたは動画IDを入力して再生。
+- 左右反転、最大5倍の拡大、表示位置の調整。
+- 0.25〜2倍の再生速度設定、シークバー、短時間の送り・戻し。
+- タッチ・マウス操作、操作UIの表示切替。
+- 動画URLと表示設定の端末内保存。
+
+### 技術・設計
+
+React・TypeScript・Viteを使用。埋め込みプレーヤーとのメッセージ通信で再生を操作し、ジェスチャーや拡大・移動の状態を管理します。
+
+### 制限
+
+動画再生にはインターネット接続が必要です。再生可否や速度・画質・字幕はYouTube側の制約に依存します。動画のダウンロード機能はありません。旧Vercel版の保存設定は自動移行されません。
+
+## License & Attribution
+
+Video rights belong to their respective owners. This is an independent project, not affiliated with YouTube. No open-source license is currently specified.
